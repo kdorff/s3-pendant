@@ -4,9 +4,8 @@
 #include "board/board.hpp"
 #include "core/effect_manager.hpp"
 #include "core/triple_buffer.hpp"
-#include "effects/diagnostic_ring_effect.hpp"
+#include "effects/eye_effect.hpp"
 #include "effects/fluid_effect.hpp"
-#include "effects/plasma_orb_effect.hpp"
 #include "effects/stats_effect.hpp"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -27,8 +26,7 @@ struct AppContext {
     std::atomic<bool> physicsHalted{false};
 
     effects::FluidEffect fluidSim;
-    effects::DiagnosticRingEffect diagnosticRing;
-    effects::PlasmaOrbEffect plasmaOrb;
+    effects::EyeEffect livingEye;
     effects::StatsEffect statsPage;
 };
 
@@ -219,10 +217,9 @@ extern "C" void app_main(void) {
 
     gApp.touchChannel.reset({});
 
-    // Register effects: Fluid Simulation first (boot default), System Status last
+    // Register effects: Fluid Simulation first (boot default), Living Eye, System Status last
     gApp.effects.registerEffect(&gApp.fluidSim);
-    gApp.effects.registerEffect(&gApp.diagnosticRing);
-    gApp.effects.registerEffect(&gApp.plasmaOrb);
+    gApp.effects.registerEffect(&gApp.livingEye);
     gApp.effects.registerEffect(&gApp.statsPage);
 
     const core::CircleGeometry geom{

@@ -11,9 +11,8 @@ Native **ESP-IDF v5.5** C++20 firmware for a round **466×466 AMOLED wearable pe
 - **Thin Board Support Package (`board/`):** Clean Kconfig/BSP abstraction targeting multiple Waveshare ESP32-S3 round AMOLED boards from one codebase.
 - **Included Effects (Swipe Left/Right to Switch):**
   1. **Fluid Sim** *(default)* — 2.5D circular double-density relaxation liquid simulation (240 particles, XSPH cohesion, accelerometer gravity/walk slosh, gyro Z swirl, finger stirring, half-res L1-cached metaball + specular LUT renderer, 5 palettes).
-  2. **Gravity Orb** — Circular perimeter calibration ring + IMU gravity-reactive glowing orb + touch ripples.
-  3. **Orbital Sparks** — Gyro- and touch-reactive orbiting bioluminescent constellation.
-  4. **Status** — Upright system status watch face with circular battery gauge arc, battery voltage (`X.XX V`), percentage, charging state (when hardware-supported), brightness, touch lock, cutoff threshold, free internal SRAM, and uptime.
+  2. **Living Eye** — Native 466×466 procedural polar-LUT fibrous iris eye with curved pure-black AMOLED blinking eyelids, natural saccades, upper-lid gaze tracking, dynamic pupil dilation, wet dual corneal catchlights, IMU startle glances, finger-tracking touch gaze, and 5 `BOOT`-cycled presets (Ocean Human, Dragon Amber slit, Cat Emerald slit, Cyber Cyan, Crimson Void).
+  3. **Status** — Upright system status watch face with circular battery gauge arc, battery voltage (`X.XX V`), percentage, charging state (when hardware-supported), brightness, touch lock, cutoff threshold, free internal SRAM, and uptime.
 - **Software Power-Off & LiPo Protection (1.43" Board):**
   - 3-second `BOOT` hold cleanly shuts down the AMOLED (`DISPOFF` + `SLPIN` + `AMOLED_EN` low), puts the `QMI8658` into ~6–20 µA power-down mode, and enters ESP32-S3 Deep Sleep with `EXT0` wake on `BOOT` (or hardware `RST`).
   - Automatic `3.30 V` software low-battery cutoff via calibrated `BAT_ADC` (`GPIO 4`) with a wake-time boot guard to protect the LiPo cell.
@@ -88,7 +87,7 @@ s3-pendant/
 │   └── src/                            # 1.43" drivers + 1.75" stubs
 └── main/
     ├── core/                           # TripleBuffer, Effect interface, EffectManager
-    ├── effects/                        # FluidEffect, DiagnosticRingEffect, PlasmaOrbEffect, StatsEffect
+    ├── effects/                        # FluidEffect, EyeEffect, StatsEffect
     └── main.cpp                        # Core 0 (render/touch/power) + Core 1 (IMU/physics) tasks
 ```
 
@@ -101,6 +100,7 @@ This project builds on Espressif's native SDK/components and draws architectural
 - **[V4C38/esp32-fluidbox](https://github.com/V4C38/esp32-fluidbox)** *(MIT)* — Inspiration for QSPI DMA strip rendering, double-density relaxation fluid dynamics, and Waveshare ESP32-S3 AMOLED + QMI8658 integration.
 - **[omiya-bonsai/STOPWATCH-FluidBox](https://github.com/omiya-bonsai/STOPWATCH-FluidBox)** *(MIT)* — Inspiration for 466×466 circular cylindrical fluid boundary containment and dual-core triple-buffered snapshot rendering.
 - **Clavet, Beaudoin & Poulin (2005)**, *Particle-based Viscoelastic Fluid Simulation* (Double-Density Relaxation) and **Macklin & Müller (2013)**, *Position Based Fluids* (XSPH velocity cohesion).
+- **[Adafruit Uncanny Eyes](https://github.com/adafruit/Uncanny_Eyes)** *(MIT)* — Inspiration for polar iris lookup tables and upper-eyelid gaze tracking used in our procedural 466×466 `EyeEffect`.
 
 ## License
 

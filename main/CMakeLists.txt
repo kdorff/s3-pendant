@@ -3,8 +3,7 @@ idf_component_register(
         "main.cpp"
         "core/effect_manager.cpp"
         "effects/fluid_effect.cpp"
-        "effects/diagnostic_ring_effect.cpp"
-        "effects/plasma_orb_effect.cpp"
+        "effects/eye_effect.cpp"
         "effects/stats_effect.cpp"
     INCLUDE_DIRS
         "."
