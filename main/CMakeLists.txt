@@ -4,6 +4,8 @@ idf_component_register(
         "core/effect_manager.cpp"
         "effects/fluid_effect.cpp"
         "effects/eye_effect.cpp"
+        "effects/fire_effect.cpp"
+        "effects/shader_flame_effect.cpp"
         "effects/stats_effect.cpp"
     INCLUDE_DIRS
         "."

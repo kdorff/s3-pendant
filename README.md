@@ -12,7 +12,9 @@ Native **ESP-IDF v5.5** C++20 firmware for a round **466×466 AMOLED wearable pe
 - **Included Effects (Swipe Left/Right to Switch):**
   1. **Fluid Sim** *(default)* — 2.5D circular double-density relaxation liquid simulation (240 particles, XSPH cohesion, accelerometer gravity/walk slosh, gyro Z swirl, finger stirring, half-res L1-cached metaball + specular LUT renderer, 5 palettes).
   2. **Living Eye** — Native 466×466 procedural polar-LUT fibrous iris eye with curved pure-black AMOLED blinking eyelids, natural saccades, upper-lid gaze tracking, dynamic pupil dilation, wet dual corneal catchlights, IMU startle glances, finger-tracking touch gaze, and 5 `BOOT`-cycled presets (Ocean Human, Dragon Amber slit, Cat Emerald slit, Cyber Cyan, Crimson Void).
-  3. **Status** — Upright system status watch face with circular battery gauge arc, battery voltage (`X.XX V`), percentage, charging state (when hardware-supported), brightness, touch lock, cutoff threshold, free internal SRAM, and uptime.
+  3. **Living Flame** — Metaball particle torch with 180 multi-size buoyant flame puffs, analytical curl-vortex turbulence, true 360° `QMI8658` candle buoyancy, gyro Z spiral whip, walk/shake stoking, finger ignition, 32 full-res rising embers, and 5 `BOOT`-cycled fire palettes (Campfire, Blue Plasma, Wildfire Emerald, Arcane Violet, Soul/Ghost Flame).
+  4. **Shader Flame** — Procedural 3-octave domain-warped FBM noise flame running from a 4 KB L1-cached periodic noise table with fixed-point 360° IMU upright UV stepping, shake stoking, touch flare, and 5 `BOOT`-cycled fire palettes.
+  5. **Status** — Upright system status watch face with circular battery gauge arc, battery voltage (`X.XX V`), percentage, charging state (when hardware-supported), brightness, touch lock, cutoff threshold, free internal SRAM, and uptime.
 - **Software Power-Off & LiPo Protection (1.43" Board):**
   - 3-second `BOOT` hold cleanly shuts down the AMOLED (`DISPOFF` + `SLPIN` + `AMOLED_EN` low), puts the `QMI8658` into ~6–20 µA power-down mode, and enters ESP32-S3 Deep Sleep with `EXT0` wake on `BOOT` (or hardware `RST`).
   - Automatic `3.30 V` software low-battery cutoff via calibrated `BAT_ADC` (`GPIO 4`) with a wake-time boot guard to protect the LiPo cell.
@@ -38,10 +40,10 @@ Native **ESP-IDF v5.5** C++20 firmware for a round **466×466 AMOLED wearable pe
 
 | Input | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch between effects (`Fluid Sim` → `Living Eye` → `Status`) |
+| **Swipe Left / Right** | Switch between effects (`Fluid Sim` → `Living Eye` → `Living Flame` → `Shader Flame` → `Status`) |
 | **Swipe Down** | Cycle AMOLED brightness (`48 / 112 / 180 / 255`) |
-| **Touch / Drag / Tap** | Stir water in `Fluid Sim`; track finger / tap-to-blink in `Living Eye` |
-| **BOOT Short Press** | Cycle liquid palette + splash (`Fluid Sim`), cycle 5 eye presets (`Living Eye`), or toggle raw ADC pin mV (`Status`) |
+| **Touch / Drag / Tap** | Stir water (`Fluid Sim`), track finger / tap-to-blink (`Living Eye`), or ignite & flare fire (`Living Flame`, `Shader Flame`) |
+| **BOOT Short Press** | Cycle palettes/presets (`Fluid Sim`, `Living Eye`, `Living Flame`, `Shader Flame`) or toggle raw ADC pin mV (`Status`) |
 | **BOOT Double Press** | Lock / unlock touchscreen (prevents accidental shirt touches; amber dot at 12 o'clock) |
 | **BOOT 3-Second Hold** | Smooth dim countdown → Software Power-Off (Deep Sleep); press `BOOT` or `RST` to wake |
 
@@ -91,7 +93,7 @@ s3-pendant/
 │   └── src/                            # 1.43" drivers + 1.75" stubs
 └── main/
     ├── core/                           # TripleBuffer, Effect interface, EffectManager
-    ├── effects/                        # FluidEffect, EyeEffect, StatsEffect
+    ├── effects/                        # FluidEffect, EyeEffect, FireEffect, ShaderFlameEffect, StatsEffect
     └── main.cpp                        # Core 0 (render/touch/power) + Core 1 (IMU/physics) tasks
 ```
 

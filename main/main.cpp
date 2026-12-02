@@ -5,7 +5,9 @@
 #include "core/effect_manager.hpp"
 #include "core/triple_buffer.hpp"
 #include "effects/eye_effect.hpp"
+#include "effects/fire_effect.hpp"
 #include "effects/fluid_effect.hpp"
+#include "effects/shader_flame_effect.hpp"
 #include "effects/stats_effect.hpp"
 #include "esp_heap_caps.h"
 #include "esp_log.h"
@@ -27,6 +29,8 @@ struct AppContext {
 
     effects::FluidEffect fluidSim;
     effects::EyeEffect livingEye;
+    effects::FireEffect livingFlame;
+    effects::ShaderFlameEffect shaderFlame;
     effects::StatsEffect statsPage;
 };
 
@@ -217,9 +221,11 @@ extern "C" void app_main(void) {
 
     gApp.touchChannel.reset({});
 
-    // Register effects: Fluid Simulation first (boot default), Living Eye, System Status last
+    // Register effects: Fluid Sim (default), Living Eye, Living Flame, Shader Flame, Status last
     gApp.effects.registerEffect(&gApp.fluidSim);
     gApp.effects.registerEffect(&gApp.livingEye);
+    gApp.effects.registerEffect(&gApp.livingFlame);
+    gApp.effects.registerEffect(&gApp.shaderFlame);
     gApp.effects.registerEffect(&gApp.statsPage);
 
     const core::CircleGeometry geom{
