@@ -1,0 +1,166 @@
+menu "Pendant Board Support Package (BSP)"
+
+    choice BOARD_TARGET
+        prompt "Target Waveshare Board"
+        default BOARD_WAVESHARE_AMOLED_1_43
+        help
+            Select the target Waveshare ESP32-S3 AMOLED hardware revision.
+
+        config BOARD_WAVESHARE_AMOLED_1_43
+            bool "Waveshare ESP32-S3-Touch-AMOLED-1.43 (Non-C)"
+            help
+                466x466 round QSPI AMOLED (SH8601/CO5300), FT3168/FT6146 touch,
+                QMI8658 6-axis IMU, ADC battery voltage monitor, GPIO0 BOOT button.
+
+        config BOARD_WAVESHARE_AMOLED_1_75
+            bool "Waveshare ESP32-S3-Touch-AMOLED-1.75 (Upcoming)"
+            help
+                466x466 round QSPI AMOLED (CO5300), CST9217 touch, QMI8658 IMU,
+                AXP2101 PMIC with power button, ES7210 dual-mic array.
+    endchoice
+
+    menu "Display (466x466 QSPI AMOLED)"
+        choice BOARD_DISPLAY_CONTROLLER
+            prompt "AMOLED Controller Init Profile"
+            default BOARD_DISPLAY_CTRL_UNIFIED
+            help
+                Waveshare 1.43 boards shipped with both SH8601 and CO5300 controllers.
+                Unified mode works with both; select an explicit profile if needed.
+
+            config BOARD_DISPLAY_CTRL_UNIFIED
+                bool "Unified (SH8601 + CO5300 compatible)"
+            config BOARD_DISPLAY_CTRL_SH8601
+                bool "SH8601 explicit"
+            config BOARD_DISPLAY_CTRL_CO5300
+                bool "CO5300 explicit"
+        endchoice
+
+        config BOARD_DISPLAY_SPI_CLOCK_MHZ
+            int "QSPI pixel clock (MHz)"
+            range 10 80
+            default 40
+            help
+                SPI2_HOST QSPI clock frequency. 40 MHz is the safe spec baseline.
+
+        config BOARD_DISPLAY_X_OFFSET
+            int "Horizontal column offset (X gap)"
+            range 0 32
+            default 6
+            help
+                Some SH8601/CO5300 panels require a +6 pixel X-column offset to
+                center the circular viewport in panel GRAM.
+
+        config BOARD_DISPLAY_Y_OFFSET
+            int "Vertical row offset (Y gap)"
+            range 0 32
+            default 0
+            help
+                Vertical GRAM row offset (usually 0).
+
+        config BOARD_DISPLAY_STRIP_LINES
+            int "DMA strip height (lines, must be even)"
+            range 4 46
+            default 16
+            help
+                Number of horizontal scanlines per internal SRAM DMA strip buffer.
+                Two strip buffers are allocated in internal DMA-capable SRAM.
+                Must be even for SH8601/CO5300 2-pixel alignment.
+                16 lines x 466 px x 2 B = 14.9 KB per buffer (~29.8 KB total).
+    endmenu
+
+    menu "Sensors & Input"
+        choice BOARD_WEARING_ORIENTATION
+            prompt "Pendant Wearing Orientation (USB port position)"
+            default BOARD_ORIENT_USB_DOWN
+            help
+                Native panel 0-degree orientation has the USB port on the left (9 o'clock).
+                Select how the pendant is worn so left/right swipe navigation and status
+                indicators align with the wearer's view while keeping QSPI DMA strips fast.
+
+            config BOARD_ORIENT_USB_UP
+                bool "USB Up (12 o'clock)"
+            config BOARD_ORIENT_USB_DOWN
+                bool "USB Down (6 o'clock)"
+            config BOARD_ORIENT_USB_LEFT
+                bool "USB Left (9 o'clock, native panel 0 deg)"
+            config BOARD_ORIENT_USB_RIGHT
+                bool "USB Right (3 o'clock)"
+        endchoice
+
+        config BOARD_I2C_FREQ_HZ
+            int "Shared I2C bus frequency (Hz)"
+            range 100000 400000
+            default 400000
+
+        config BOARD_TOUCH_SWAP_XY
+            bool "Swap touch X and Y axes"
+            default n
+
+        config BOARD_TOUCH_INVERT_X
+            bool "Invert touch X axis"
+            default n
+
+        config BOARD_TOUCH_INVERT_Y
+            bool "Invert touch Y axis"
+            default n
+
+        config BOARD_IMU_SWAP_XY
+            bool "Swap IMU X and Y axes to match screen"
+            default n
+
+        config BOARD_IMU_INVERT_X
+            bool "Invert IMU X axis (+ax pulls right on screen)"
+            default y
+
+        config BOARD_IMU_INVERT_Y
+            bool "Invert IMU Y axis (+ay pulls down on screen)"
+            default y
+    endmenu
+
+    menu "Battery & Power Protection"
+        config BOARD_BAT_DIVIDER_MILLI
+            int "BAT_ADC voltage divider multiplier (x1000)"
+            range 1000 5000
+            default 3000
+            depends on BOARD_WAVESHARE_AMOLED_1_43
+            help
+                Waveshare 1.43" Non-C uses a 200K/100K (3:1 -> 3000) resistor divider
+                on GPIO 4. Adjust to 2000 if a revision uses 200K/200K.
+
+        config BOARD_BAT_LOW_CUTOFF_EN
+            bool "Enable software low-battery Deep Sleep cutoff"
+            default y if BOARD_WAVESHARE_AMOLED_1_43
+            default n
+            help
+                Protects the LiPo cell on the 1.43" board (which lacks an AXP2101 PMIC)
+                by shutting down AMOLED + IMU and entering Deep Sleep below the cutoff voltage.
+
+        config BOARD_BAT_CUTOFF_MV
+            int "Low-battery cutoff threshold (mV)"
+            range 3000 3600
+            default 3300
+            depends on BOARD_BAT_LOW_CUTOFF_EN
+
+        config BOARD_BAT_PRESENT_MIN_MV
+            int "Minimum voltage to treat a battery as connected (mV)"
+            range 0 2800
+            default 2200
+            depends on BOARD_BAT_LOW_CUTOFF_EN
+            help
+                Avoids false shutdowns on USB-only bench setups where an unattached
+                BAT_ADC pin floats near 0V.
+
+        config BOARD_BAT_SAMPLE_INTERVAL_S
+            int "Battery voltage sample interval (seconds)"
+            range 1 60
+            default 5
+            depends on BOARD_BAT_LOW_CUTOFF_EN
+
+        config BOARD_BAT_CUTOFF_CONSECUTIVE
+            int "Consecutive low readings before shutdown"
+            range 1 10
+            default 3
+            depends on BOARD_BAT_LOW_CUTOFF_EN
+    endmenu
+
+endmenu

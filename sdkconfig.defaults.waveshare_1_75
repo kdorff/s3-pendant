@@ -1,0 +1,5 @@
+# Board override: Waveshare ESP32-S3-Touch-AMOLED-1.75 (Upcoming)
+# Build with: idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.waveshare_1_75" build
+CONFIG_BOARD_WAVESHARE_AMOLED_1_75=y
+CONFIG_BOARD_DISPLAY_X_OFFSET=6
+CONFIG_BOARD_DISPLAY_Y_OFFSET=0
