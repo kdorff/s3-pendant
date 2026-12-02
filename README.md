@@ -38,9 +38,10 @@ Native **ESP-IDF v5.5** C++20 firmware for a round **466×466 AMOLED wearable pe
 
 | Input | Action |
 | :--- | :--- |
-| **Swipe Left / Right** | Switch between effects |
+| **Swipe Left / Right** | Switch between effects (`Fluid Sim` → `Living Eye` → `Status`) |
 | **Swipe Down** | Cycle AMOLED brightness (`48 / 112 / 180 / 255`) |
-| **BOOT Short Press** | Cycle active effect palette + splash (toggles raw ADC pin mV on Status page) |
+| **Touch / Drag / Tap** | Stir water in `Fluid Sim`; track finger / tap-to-blink in `Living Eye` |
+| **BOOT Short Press** | Cycle liquid palette + splash (`Fluid Sim`), cycle 5 eye presets (`Living Eye`), or toggle raw ADC pin mV (`Status`) |
 | **BOOT Double Press** | Lock / unlock touchscreen (prevents accidental shirt touches; amber dot at 12 o'clock) |
 | **BOOT 3-Second Hold** | Smooth dim countdown → Software Power-Off (Deep Sleep); press `BOOT` or `RST` to wake |
 
@@ -65,7 +66,7 @@ idf.py flash monitor
 ### Configuration (`idf.py menuconfig`)
 Open **Pendant Board Support Package (BSP)** in `idf.py menuconfig` to customize:
 - **Target Waveshare Board** (`1.43"` vs `1.75"`)
-- **Pendant Wearing Orientation** (`USB Down` default, `USB Up`, `USB Left`, `USB Right`) — aligns swipes, status screen text/arc, touch-lock indicator, and specular light direction
+- **Pendant Wearing Orientation** (`USB Down` default, `USB Up`, `USB Left`, `USB Right`) — aligns swipes, `Living Eye` orientation, `Status` text/arc, touch-lock indicator, and specular light direction
 - **Display Settings** — controller init profile (`Unified`, `SH8601`, `CO5300`), QSPI clock (`80 MHz` default; drop to `40 MHz` if needed), X/Y GRAM offset (`+6` default), DMA strip height (`32` lines)
 - **Battery & Power Protection** — `BAT_ADC` divider multiplier (`3000` = `3.0×` default for `200K/100K`; set `2000` for `200K/200K`), cutoff voltage (`3300 mV`), sample interval (`5 s`)
 
@@ -79,6 +80,9 @@ idf.py -DSDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig.defaults.waveshare_1_4
 ```text
 s3-pendant/
 ├── CMakeLists.txt
+├── LICENSE                             # PolyForm Noncommercial License 1.0.0 (software)
+├── LICENSE-MODELS.md                   # CC BY-NC-SA 4.0 notice (3D models / hardware)
+├── README.md
 ├── sdkconfig.defaults                  # ESP32-S3 240MHz, 16MB QIO, 8MB OPI PSRAM, 1.43" defaults
 ├── board/                              # Thin Board Support Package (ESP-IDF component)
 │   ├── Kconfig
