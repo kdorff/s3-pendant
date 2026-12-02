@@ -101,3 +101,13 @@ This project builds on Espressif's native SDK/components and draws architectural
 - **[V4C38/esp32-fluidbox](https://github.com/V4C38/esp32-fluidbox)** *(MIT)* — Inspiration for QSPI DMA strip rendering, double-density relaxation fluid dynamics, and Waveshare ESP32-S3 AMOLED + QMI8658 integration.
 - **[omiya-bonsai/STOPWATCH-FluidBox](https://github.com/omiya-bonsai/STOPWATCH-FluidBox)** *(MIT)* — Inspiration for 466×466 circular cylindrical fluid boundary containment and dual-core triple-buffered snapshot rendering.
 - **Clavet, Beaudoin & Poulin (2005)**, *Particle-based Viscoelastic Fluid Simulation* (Double-Density Relaxation) and **Macklin & Müller (2013)**, *Position Based Fluids* (XSPH velocity cohesion).
+
+## License
+
+This repository uses a dual non-commercial licensing structure:
+
+- **Firmware & Software (`board/`, `main/`, build files):** Licensed under the **[PolyForm Noncommercial License 1.0.0](LICENSE)** (`PolyForm-Noncommercial-1.0.0`).
+  - `Required Notice: Copyright Kevin Dorff (https://github.com/kdorff/s3-pendant)`
+- **3D Models, Enclosures, CAD & Artwork:** Licensed under **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International](LICENSE-MODELS.md)** (`CC-BY-NC-SA-4.0`).
+- **Third-Party Dependencies:** Built against ESP-IDF and `espressif/esp_lcd_sh8601` (both Apache-2.0), which remain under their respective licenses.
+
